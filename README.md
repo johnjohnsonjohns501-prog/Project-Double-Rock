@@ -10,6 +10,8 @@ trademark of Capcom.
 This is the source. You build the application on a PC from **your own copy of the game and
 its DLC**. Both are needed. Please do not ask for games or post them.
 
+**Want to make it faster or improve co-op? [Start here](CONTRIBUTING.md).**
+
 ## Both games are in here
 
 | | Mega Man 9 | Mega Man 10 |
@@ -95,9 +97,13 @@ The games' PowerPC code is translated to ARM code on your PC, ahead of time. On 
 a small custom runtime stands in for the parts of the Wii the games use. With two consoles,
 both run the whole game and exchange only buttons. More: [ARCHITECTURE.md](ARCHITECTURE.md).
 
-## Contributing
+## Help wanted: more speed, better co-op
 
-Fork it, change it, publish your version. Run `scripts/run_tests.sh` before sending a change.
+It runs, two can play, and there is a lot left to win. **You can help**, also without writing
+code: play your own build, send your speed log, try co-op with a friend.
+[CONTRIBUTING.md](CONTRIBUTING.md) shows what limits the speed today, where to start in the
+code, and which ideas nobody has tried yet. First-time contributors are welcome.
+
 **Never attach game files, a built `.cia` or `.3dsx`, or the folders `romfs` and `build`.** For a bug,
 say which game, console and Luma3DS version, and what you did and saw.
 
