@@ -1,0 +1,10 @@
+# MM10 WR9E-independent code addresses identified from the supplied MM10 DOL.
+# These are seeds/names for MM10 only; do not copy MM9 addresses here.
+0x80004050 __start
+0x801D75D0 CNTInit
+0x801D7F00 CNTInitHandle
+0x801D7F10 CNTCloseHandle
+0x801D7F80 CNTOpen
+0x801D82C0 CNTRead
+0x801D83E0 CNTGetLength
+0x801D8410 CNTClose

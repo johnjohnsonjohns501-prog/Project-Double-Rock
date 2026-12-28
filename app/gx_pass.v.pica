@@ -1,0 +1,25 @@
+; Version 5.0: flat rectangles. Positions are in pixels of the pass.
+.fvec across, down
+.constf scale(1.0, 1.0, -0.00390625, 1.0) ; depth: 256 steps, 0 to -1
+.constf color(0.0039216, 0.0039216, 0.0039216, 0.0039216) ; bytes come as 0 to 255
+
+.out outpos position
+.out outtc0 texcoord0
+.out outtc1 texcoord1
+.out outclr color
+
+.alias inpos v0
+.alias intex v1
+.alias inclr v2
+
+.proc main
+	; inpos = x, y, depth; w reads as 1
+	dp4 outpos.x, across, inpos
+	dp4 outpos.y, down, inpos
+	mul outpos.z, scale.z, inpos.z
+	mov outpos.w, scale.w
+	mov outtc0, intex
+	mov outtc1, intex
+	mul outclr, color, inclr
+	end
+.end

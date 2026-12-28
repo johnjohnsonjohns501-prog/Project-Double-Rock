@@ -1,0 +1,23 @@
+# Your own game and everything made from it: never commit
+/romfs/
+/build/
+/build-*/
+/release/
+/newcovers/
+/coop-work/
+*.wad
+*.dol
+*.app
+*.tmd
+*.tik
+*.cia
+*.3dsx
+*.elf
+*.smdh
+*.drcode
+*.sav
+*.o
+*.d
+__pycache__/
+compiler/*/build/
+runtime/*/build/

@@ -1,0 +1,5 @@
+# Verified runtime-discovered PPC entry points that static direct-call
+# traversal cannot reach. Keep one 32-bit guest address per line.
+# Source: MM9 QEMU run stopped at 0x80171CA8 with CTR=0x80171CA8 and
+# DispatchStatus::NotTranslated; address is inside an executable DOL section.
+0x80171CA8

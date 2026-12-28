@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "profile": "mm10",
+  "title_id": "0001000577525845",
+  "dol_fingerprint_fnv1a64": "14546A109E60631E",
+  "status": "reverse_engineered_profile_only_not_registered",
+  "address_space": "Wii Broadway PowerPC guest virtual addresses",
+  "calling_convention": "PowerPC EABI integer arguments in r3-r10; integer result/status normally in r3",
+  "entries": [
+    {
+      "name": "CNTInit",
+      "address": "0x801D75D0",
+      "operation": "Init",
+      "direct_call_sites": ["0x8001C99C"],
+      "arguments": [],
+      "evidence": "One-time initialization guard at r13-14376; initializes CNT-related globals and sets the guard.",
+      "confidence": "high"
+    },
+    {
+      "name": "CNTInitHandle",
+      "address": "0x801D7F00",
+      "operation": "InitHandle",
+      "direct_call_sites": ["0x8001CE78", "0x8001D91C", "0x8001DC40"],
+      "arguments": [
+        {"register": "r3", "meaning": "TMD content index"},
+        {"register": "r4", "meaning": "guest CNTHandle storage"},
+        {"register": "r5", "meaning": "allocator/context argument passed to common initializer"}
+      ],
+      "evidence": "Entry wrapper marks the handle at r4+0x24 as type 1, then branches to the common initializer at 0x801D7630. The common initializer consumes r3-r5.",
+      "confidence": "high"
+    },
+    {
+      "name": "CNTCloseHandle",
+      "address": "0x801D7F10",
+      "operation": "CloseHandle",
+      "direct_call_sites": ["0x8001CFC8", "0x8001DA9C", "0x8001DDB0", "0x8001E748"],
+      "arguments": [
+        {"register": "r3", "meaning": "guest CNTHandle pointer"}
+      ],
+      "evidence": "Reads the handle type byte at r3+0x24, dispatches the matching close/release path, and returns a status in r3.",
+      "confidence": "high"
+    },
+    {
+      "name": "CNTOpen",
+      "address": "0x801D7F80",
+      "operation": "Open",
+      "direct_call_sites": ["0x8001DF64", "0x8001E968"],
+      "arguments": [
+        {"register": "r3", "meaning": "guest CNTHandle pointer"},
+        {"register": "r4", "meaning": "guest path string"},
+        {"register": "r5", "meaning": "guest CNTFileInfo storage"}
+      ],
+      "evidence": "Function prologue copies r3/r4/r5 into persistent registers; dispatches on handle type and initializes the file-info type byte at r5+0x40. CNTOpen diagnostic string references occur inside this function.",
+      "confidence": "high"
+    },
+    {
+      "name": "CNTRead",
+      "address": "0x801D82C0",
+      "operation": "ReadSequential",
+      "direct_call_sites": ["0x8001E134", "0x8001EC7C"],
+      "arguments": [
+        {"register": "r3", "meaning": "guest CNTFileInfo pointer"},
+        {"register": "r4", "meaning": "destination buffer"},
+        {"register": "r5", "meaning": "requested byte count"}
+      ],
+      "evidence": "Function prologue saves r3/r4/r5 as file-info, destination, and count. It advances the file-info cursor at +0x0C for type 1 and +0x3C for type 2.",
+      "confidence": "high"
+    },
+    {
+      "name": "CNTGetLength",
+      "address": "0x801D83E0",
+      "operation": "GetLength",
+      "direct_call_sites": ["0x8001E120", "0x8001EC64"],
+      "arguments": [
+        {"register": "r3", "meaning": "guest CNTFileInfo pointer"}
+      ],
+      "evidence": "Dispatches on the file-info type byte at r3+0x40; returns the length from +0x08 for type 1 or +0x34 for type 2.",
+      "confidence": "high"
+    },
+    {
+      "name": "CNTClose",
+      "address": "0x801D8410",
+      "operation": "Close",
+      "direct_call_sites": ["0x8001E2F0", "0x8001EC90"],
+      "arguments": [
+        {"register": "r3", "meaning": "guest CNTFileInfo pointer"}
+      ],
+      "evidence": "Checks the file-info type byte at r3+0x40; type 1 completes as a no-op close, while type 2 calls the underlying close routine and maps its result. This is the file-info close entry.",
+      "confidence": "high"
+    }
+  ],
+  "not_public_hook_candidates": [
+    {
+      "address": "0x801D7630",
+      "label": "CNTInitHandle common initializer",
+      "reason": "Internal common implementation reached by the public 0x801D7F00 wrapper; do not register separately."
+    },
+    {
+      "address": "0x801D8470",
+      "label": "unclassified handle-related operation",
+      "reason": "Reads the handle-type byte at r3+0x24 and writes an auxiliary record through r5; one direct call site at 0x8001E8EC. Its public API identity is not established, so it is deliberately not mapped to CNTClose."
+    },
+    {
+      "address": "0x80332598",
+      "label": "13-entry internal stream-operation dispatch table",
+      "reason": "Entries are internal operation handlers/branches used by a stream dispatcher, not 13 public CNT API entries. Do not register these pointers as guest function hooks."
+    }
+  ],
+  "unresolved_api": [
+    {
+      "name": "CNTInitHandleTitle",
+      "status": "string evidence only; entry address not established",
+      "evidence": "MM10 contains the diagnostic string 'CNTInitHandleTitle(): directory ... is not found under /' with references in title code. Those references have not been proven to identify a standalone public entry point."
+    }
+  ],
+  "integration_notes": [
+    "This map is title-specific static-analysis output. It does not register hooks in NativeRuntimeSession or the New 3DS app.",
+    "The existing GuestCntApi and MM9 bridge provide reusable backend behavior, but an MM10 bridge and its tests still need to be implemented.",
+    "Keep the type-specific cursor and FileInfo layout differences visible; do not blindly assume the MM9 bridge's opaque field behavior is identical without MM10 fixture tests.",
+    "The generic CNT adapter's host return conventions are shim conventions, not proof of every original Nintendo SDK error code."
+  ]
+}

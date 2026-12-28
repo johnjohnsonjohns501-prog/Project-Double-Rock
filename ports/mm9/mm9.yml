@@ -1,0 +1,31 @@
+schema_version: 1
+workspace_root: ../..
+
+project:
+  id: double-rock-mm9
+  display_name: Mega Man 9 WR9E
+
+memory:
+  base: 0x80000000
+  size: 0x01800000
+  sda_base: 0x804F4660
+  sda2_base: 0x804F74A0
+
+inputs:
+  dol:
+    path: "%RECOMP_MM9_DOL%"
+
+translation:
+  allow_unsupported_instructions: false
+  function_map:
+    path: ports/mm9/function_map.txt
+
+runtime:
+  native_abi_directories: []
+
+output:
+  root: build/mm9
+  functions: functions
+  runtime_config: RuntimeConfig.h
+  data_initializer: data_sections_init.cpp
+  base_manifest: base/base_manifest.json

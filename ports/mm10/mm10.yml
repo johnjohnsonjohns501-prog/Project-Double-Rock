@@ -1,0 +1,105 @@
+# Mega Man 10 WiiWare title profile.
+# This is a title-specific analysis/configuration record. Runtime registration is
+# intentionally not claimed by this profile-only patch.
+schema_version: 1
+workspace_root: ../..
+
+project:
+  id: double-rock-mm10
+  display_name: Mega Man 10
+  title_id: "0001000577525845"
+  platform: WiiWare
+
+identity:
+  dol:
+    path: game/base/mm10-game.dol
+    size_bytes: 3486176
+    entry_point: 0x80004050
+    fnv1a64: "14546A109E60631E"
+    sha256: "93f83931e926afcf97032d2c49077a745bbb5df702a4c7f7cdfc5bb4b4072101"
+  tmd:
+    path: game/dlc/mm10/0001000577525845.tmd
+    title_id: "0001000577525845"
+    content_count: 6
+    sha256: "d4399e9e439d9e108c31668c4581918bf66d043280729fbb85d4fe7e4d517eca"
+
+memory:
+  guest_base: 0x80000000
+  guest_size: 0x01800000
+  bss_base: 0x80352180
+  bss_size: 0x0032c814
+  initial_r1: 0x8068E998
+  sda_base: 0x806857A0
+  sda2_base: 0x80680C40
+
+inputs:
+  dol:
+    path: game/base/mm10-game.dol
+  content:
+    tmd: game/dlc/mm10/0001000577525845.tmd
+    app_directory: game/dlc/mm10
+
+translation:
+  allow_unsupported_instructions: false
+  function_map:
+    path: ports/mm10/function_map.txt
+  aot:
+    directory: build/mm10-aot
+    blocks_header: build/mm10-aot/aot_blocks.hpp
+    code_blob: build/mm10-aot/aot_code.S
+    manifest: build/mm10-aot/aot_manifest.txt
+
+runtime:
+  title_profile: mm10
+  cnt_hook_profile: ports/mm10/cnt_hook_map.json
+  cnt_hook_registration: not_yet_wired
+  guest_execution: not_yet_wired
+  notes:
+    - MM10 addresses and register constants must not be replaced with MM9 values.
+    - The shared CNT content store and U8 parser exist, but this profile does not register hooks in the native runtime.
+    - The New 3DS launcher does not yet execute this title profile.
+
+content_records:
+  - index: 0
+    content_id: "00000000"
+    type: 0x0001
+    kind: base
+    size_bytes: 43232
+    sha1: "0eae5fa4cb52e1ab14441f80aa9ad45f1e5b6e26"
+  - index: 1
+    content_id: "00000001"
+    type: 0x4001
+    kind: optional_dlc
+    size_bytes: 22444
+    sha1: "f37ccdcdab41c7561aed3efb2a6db44428a7937e"
+  - index: 2
+    content_id: "00000002"
+    type: 0x4001
+    kind: optional_dlc
+    size_bytes: 175672
+    sha1: "de75a8657229d90de69c1695ef10bb164c32c951"
+  - index: 3
+    content_id: "00000003"
+    type: 0x4001
+    kind: optional_dlc
+    size_bytes: 39288
+    sha1: "e6b2e3e6444cdb7824134f51990280e68e8d65ce"
+  - index: 4
+    content_id: "00000004"
+    type: 0x4001
+    kind: optional_dlc
+    size_bytes: 40628
+    sha1: "f88cced1e24783e7d4dfa78fb760637d852b7765"
+  - index: 5
+    content_id: "00000005"
+    type: 0x4001
+    kind: optional_dlc
+    size_bytes: 31076
+    sha1: "0d21225d401465e3b672ceb1664b222f0b00ba64"
+
+output:
+  root: build/mm10
+  functions: functions
+  runtime_config: RuntimeConfig.h
+  data_initializer: data_sections_init.cpp
+  base_manifest: base/base_manifest.json
