@@ -10,6 +10,21 @@ trademark of Capcom.
 This is the source. You build the application on a PC from **your own copy of the game and
 its DLC**. Both are needed. Please do not ask for games or post them.
 
+## Both games are in here
+
+| | Mega Man 9 | Mega Man 10 |
+|---|---|---|
+| Build with | `python3 setup.py mm9 ...` | `python3 setup.py mm10 ...` |
+| You get | `release/v1/mm9/mm9-v1.cia` | `release/v1/mm10/mm10-v1.cia` |
+| Characters | Mega Man, Proto Man | Mega Man, Proto Man, Bass |
+| Two players, touch screen, CARRY | yes | yes |
+
+The two share one source: the same download builds both. What belongs to one game only is in
+`ports/mm9`, `ports/mm10`, `app/aot_mm9.cpp` and `app/aot_mm10.cpp`.
+
+**Download the source:** [Releases](../../releases). There are no ready-made `.cia` files, because
+they would contain the games.
+
 ## Two players
 
 - On one console, by local wireless, on the same Wi-Fi, or over the internet
@@ -44,7 +59,7 @@ Then one command for each game:
     python3 setup.py mm10 <game folder> <DLC folder>
 
 It checks every file, translates the game code, makes the carrying pictures and builds
-`release/v1/mm9/mm9-v1.cia` (and `.3dsx`). Copy the `.cia` to the SD card and install it with
+`release/v1/mm9/mm9-v1.cia` or `release/v1/mm10/mm10-v1.cia` (and a `.3dsx`). Copy the `.cia` to the SD card and install it with
 FBI. Add `--check` to only check your files.
 
 **The finished `.cia` contains your game. It is for you only: do not share it.**
